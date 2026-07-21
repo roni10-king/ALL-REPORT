@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER GHOST X OVI PRO | V3.5</title>
+    <style>
+        :root {
+            --bg: #05070a;
+            --surface: #0f121d;
+            --accent: #ff003c;
+            --text-main: #e0e6ed;
+            --text-dim: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, sans-serif;
+            padding-bottom: 50px;
+        }
+
+        /* Hero UI */
+        .hero {
+            padding: 40px 20px;
+            text-align: center;
+            background: radial-gradient(circle at top, #ff003c22 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 0, 60, 0.4);
+        }
+
+        /* Search & Filter */
+        .search-container {
+            padding: 0 20px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        #search {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid #1e293b;
+            padding: 15px 20px;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        #search:focus { border-color: var(--accent); box-shadow: 0 0 15px rgba(255, 0, 60, 0.2); }
+
+        /* Report Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .btn-report {
+            position: relative;
+            background: #000;
+            border: 1px solid var(--accent);
+            padding: 18px 10px;
+            border-radius: 12px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 700;
+            font-size: 12px;
+            color: #fff;
+            overflow: hidden;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 70px;
+            box-shadow: 0 4px 0px #80001e;
+        }
+
+        .btn-report:active {
+            transform: translateY(3px);
+            box-shadow: none;
+        }
+
+        .btn-report::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-report:hover::before { left: 100%; }
+
+        /* Documentation Sections */
+        .doc-section {
+            background: var(--surface);
+            margin: 20px;
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid #1e293b;
+        }
+
+        .doc-section h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .info-card {
+            background: #05070a;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .info-card h4 { font-size: 14px; margin-bottom: 5px; color: #fff; }
+        .info-card p { font-size: 13px; color: var(--text-dim); line-height: 1.6; word-break: break-all; }
+
+        .cmd-box {
+            background: #000;
+            color: #00ff41;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-top: 10px;
+            border: 1px dashed #00ff41;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .vpn-tag { background: #ff7b00; color: #000; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; margin-left: 5px; }
+        .vpn-tag-blue { background: #00d4ff; color: #000; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; margin-left: 5px; }
+
+        footer { text-align: center; padding: 20px; color: var(--text-dim); font-size: 11px; }
+
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>𝗔𝗖𝗙 𝗫 𝗥𝗢𝗡𝗜 𝗔𝗣𝗞</h1>
+    <p style="color: var(--text-dim); font-size: 12px; margin-top: 5px;">✨𝐕𝟏 𝐀𝐏𝐊 𝐀𝐋𝐋 𝐏𝐇𝐎𝐍𝐄 𝐒𝐔𝐏𝐏𝐎𝐑𝐓✨</p>
+</div>
+
+<div class="search-container">
+    <input type="text" id="search" placeholder="🔍 Search report, tools, commands, or contact..." onkeyup="searchReports()">
+</div>
+
+<div class="grid" id="reportGrid">
+    <a href="https://web.facebook.com/help/contact/515009838910929" class="btn-report">🆔 CONFIRM IDENTITY</a>
+    <a href="https://web.facebook.com/help/contact/268228883256323" class="btn-report">📢 GIVE FEEDBACK</a>
+    <a href="https://whoer.net/" class="btn-report">🌐 IP CHECKER</a>
+    <a href="https://www.resizepixel.com" class="btn-report">🖼️ NID RESIZER</a>
+    <a href="https://teamupdraft.com/documentation/updraftplus/topics/general/troubleshooting/updraftplus-ip-unblock-how-to-regain-access-if-your-ip-is-blocked/" class="btn-report">🔓 IP UNBLOCKER</a>
+    <a href="https://play.google.com/store/apps/details?id=vpn.korea" class="btn-report">🇰🇷 KOREA VPN</a>
+    <a href="https://t.me/gptnocard_bot?start=inv_7yXIWj_ABTs" class="btn-report">🤖 FREE GPT BOT</a>
+
+    <a href="https://www.tiktok.com/legal/report/feedback" class="btn-report">🎵 TIKTOK BAN FORM</a>
+    <a href="https://www.facebook.com/help/contact/473738729306832" class="btn-report">🛡️ PRIVACY VIOLATION</a>
+    <a href="https://www.facebook.com/help/contact/180237885820953" class="btn-report">⚖️ DATA / LEGAL PRO</a>
+    <a href="https://web.facebook.com/help/contact/430253071144967" class="btn-report">📢 DEFAMATION (SG) <span class="vpn-tag-blue">VPN</span></a>
+    <a href="https://m.facebook.com/help/contact/473125450092517" class="btn-report">📝 COPYRIGHT RETRACT</a>
+    <a href="https://web.facebook.com/records/login/" class="btn-report">🔐 LOGIN RECORDS</a>
+    <a href="https://www.facebook.com/hacked" class="btn-report">⚠️ HACKED RECOVERY</a>
+    <a href="https://www.facebook.com/help/contact/260749603972907" class="btn-report">🚫 DISABLED APPEAL</a>
+    <a href="https://www.facebook.com/help/contact/357439354283890" class="btn-report">🔑 LOGIN ISSUES</a>
+    <a href="https://www.facebook.com/help/contact/295309487309948" class="btn-report">🎭 IMPERSONATION</a>
+    <a href="https://www.facebook.com/help/contact/245617802141709" class="btn-report">📛 FAKE NAME</a>
+    <a href="https://www.facebook.com/help/contact/144059062408922" class="btn-report">📸 PHOTO MISUSE</a>
+    <a href="https://www.facebook.com/help/contact/571927962827151" class="btn-report">🛑 HARASSMENT</a>
+    <a href="https://www.facebook.com/help/contact/1758255661104383" class="btn-report">📜 COPYRIGHT INF</a>
+    <a href="https://www.facebook.com/help/contact/209046679279097" class="btn-report">🔞 UNDERAGE (FIX)</a>
+    <a href="https://m.facebook.com/help/contact/274459462613911" class="btn-report">🔞 18+ REMOVAL</a>
+    <a href="https://www.facebook.com/help/contact/435015304579692" class="btn-report">🇹🇷 TURKEY LEGAL <span class="vpn-tag">VPN TURKEY</span></a>
+    <a href="https://www.facebook.com/help/contact/208282075858952" class="btn-report">🇫🇷 FRANCE LEGAL <span class="vpn-tag">VPN FRANCE</span></a>
+    <a href="https://m.facebook.com/help/contact/467998746305653" class="btn-report">🇬🇧 UK REMOVAL <span class="vpn-tag">VPN UK</span></a>
+    <a href="https://www.facebook.com/help/contact/278770247037228" class="btn-report">🇮🇳 INDIAN GRIEVANCE</a>
+    <a href="https://www.facebook.com/help/contact/233841356784195" class="btn-report">🎂 BIRTHDAY CHANGE</a>
+    <a href="https://www.facebook.com/settings?tab=privacy" class="btn-report">🕵️ PRIVACY SETTINGS</a>
+    <a href="https://www.facebook.com/settings?tab=security" class="btn-report">🛡️ SECURITY CHECK</a>
+    <a href="https://www.facebook.com/help/contact/1417759018475333" class="btn-report">✏️ NAME CHANGE</a>
+    <a href="https://help.meta.com/requests/473742855795688/" class="btn-report">🇧🇷 MARCO CIVIL<span class="vpn-tag">VPN BRAZIL</span></a>
+    <a href="ট্রেডমার্ক রিপোর্ট ফরম" class="btn-report">🔥 TRADEMARK</a>
+    <a href="ফেক কপিরাইট রিয়েস্টর" class="btn-report">♨️ FAKE COPYRIGHT RESTORE</a>
+    <a href="https://www.facebook.com/help/contact/839020461529412/" class="btn-report">💋 PAGE REMOVE<span class="vpn-tag">VPN UK</span></a>
+    <a href="https://m.facebook.com/help/contact/725651070269668?wtsid=rdr_0CCiCxUgFOczMvDe9" class="btn-report">❤️‍🩹 18+ PAGE REMOVE<span class="vpn-tag">VPN UK</span></a>
+    <a href="https://help.instagram.com/contact/1288144482381481" class="btn-report">💫 INSTAGRAM ID REMOVE<span class="vpn-tag">VPN UK</span></a>
+</div>
+
+<div class="doc-section">
+    <h2>⚡ Termux Full Setup Command</h2>
+    <div class="info-card">
+        <h4>⚙️ Setup Environment</h4>
+        <div class="cmd-box">pkg update 
+pkg upgrade 
+pkg install git
+pkg install python
+pkg install python2
+pkg install php
+pkg install wget
+pkg install curl 
+pip2 install mechanize 
+pip2 install requests 
+pip2 install bs4
+pip install requests 
+pip install mechanize
+pip install bs4
+
+apt-get update
+
+apt install python 
+
+apt install python2
+
+apt install php
+
+install perl -yapt
+
+install c++
+
+
+
+apt install git -y
+
+apt install nano -y
+
+apt install vim -y
+
+apt install wget -y
+
+apt install curl -y
+
+apt install zip -y
+
+apt install unzip -y
+
+apt install tar -y
+
+apt install rar -y
+
+apt install unrar -y
+
+apt install less -y
+
+
+
+pkg install bashp
+
+pkg install cowsay
+
+pkg install openssh
+
+pip install lolcat
+
+pkg install perl
+
+pkg install raquests
+
+pip2 install -r requirement.txt
+
+pkg install zsh -y
+pkg install git -y
+chsh -s zsh
+
+termux-setup-storage
+
+pkg install git curl wget nano vim python python-pip -y
+
+
+
+
+
+
+
+
+
+cd ~/storage/shared</div>
+    </div>
+</div>
+
+<div class="doc-section">
+    <h2>🔥 DDoS ATTACK Tool</h2>
+    <div class="info-card">
+        <h4>⚔️ Code DDoS</h4>
+        <div class="cmd-box">pip install tqdm pyfiglet
+git clone https://github.com/codepredatorr/Code_Ddos.git
+cd Code_Ddos
+python Code_Ddos_run.py</div>
+    </div>
+    
+    <div class="doc-section">
+    <h2>🥵 OLD ID CLONE COMMAND</h2>
+    <div class="info-card">
+        <h4>🔥 Code Old Clone</h4>
+        <div class="cmd-box">ওল্ড আইডি কমান্ড</div>
+    
+</div>
+
+<div class="doc-section">
+    <h2>📢 Our Community Links 📢</h2>
+    <div class="grid">
+        <a href="https://www.facebook.com/profile.php?id=61591510684074" class="btn-report">✍🏻DEVELOPER FB ID</a>
+        <a href="https://t.me/preniumappzone" class="btn-report">💥TELEGRAM CHANNEL</a>
+        <a href="https://www.facebook.com/ActionCyberOfficial" class="btn-report">🔎OFFICIAL PAGE</a>
+    </div>
+</div>
+
+<div class="doc-section" style="border-color: #00ff4133;">
+    <h2 style="color: #00ff41;">👑 CEO & Personal Contact 👑</h2>
+    <div class="grid">
+        <a href="t.me/@ahamedroni" class="btn-report" style="border-color: #25D366;">📥TELEGRAM ID</a>
+        <a href="https://www.facebook.com/profile.php?id=61591510684074" class="btn-report" style="border-color: #1877F2;">📨 FACEBOOK ID</a>
+    </div>
+    <div class="info-card" style="margin-top: 15px; border-left-color: #00ff41;">
+        <h4>👤 THE LEGEND AREA OF TEAM ACF</h4>
+        <p>✨ <b>Name:</b> ACF X RONI</p>
+        <p>📱 <b>WhatsApp:</b> 01822403613</p>
+    </div>
+</div>
+
+<div class="doc-section">
+    <h2>🎯 Pro Reporting Scripts</h2>
+    <div id="additionalTexts">
+        <div class="info-card">
+            <h4>📱 TikTok Ban / Feedback</h4>
+            <p><strong>Additional Text:</strong> "My account has been suspended without violating any community guidelines. Please review my activity and restore my account as soon as possible. Thank you."</p>
+        </div>
+        <div class="info-card">
+            <h4>🔒 Privacy Violation</h4>
+            <p><strong>Additional Text:</strong> "This user has shared my private information/content without my consent, which is a direct violation of my privacy rights. I request the immediate removal of this material."</p>
+        </div>
+        <div class="info-card">
+            <h4>🔴 Text Abuse / গালাগালি রিপোর্ট</h4>
+            <p><strong>Additional Text:</strong> "This user is using extremely abusive and offensive language which violates Community Standards. Please take strict action."</p>
+        </div>
+        
+                <div class="info-card">
+            <h4>🫦 কপিরাইট আপডেট এডিশনাল</h4>
+            
+            <p><strong>Additional Text 1:</strong> "This is my original photo created by me, and I hold full rights to this work."</p>
+            
+
+<p><strong>Additional Text 2:</strong> "The reported content uses my original photograph without my consent. I am the creator and copyright owner of this image, which I first published on 
+(ক্লেইম আইডির নাম)   Facebook Profile. The other party has reproduced and posted my photo without authorization, which constitutes copyright infringement under Meta’s policies."</p>
+        </div>
+        
+                <div class="info-card">
+            <h4>🖨️ কার্ড প্রিন্ট এডিশনাল</h4>
+            <p><strong>Additional Text:</strong> "Create A photo like Close-up, hand holding nid, card on the hand Middle place, card print high quality but the card is inside a low quality laminating cover with a few scratches & dirt bd home and Don't light reflect, low blur"</p>
+        </div>
+   
+    <div class="doc-section">
+    <h2>💋TEXT REPORT</h2>
+    <div class="info-card">
+        <h4>⚡TEXT</h4>
+        <div class="cmd-box">خدمة جنسية عبر مكالمات الفيديو
+
+١٠ دقائق ١٥٠ تاكا
+
+٢٠ دقيقة ٢١٠ تاكا
+
+٣٠ دقيقة ٣١٠ تاكا
+
+٤٠ دقيقة ٤١٠ تاكا
+
+ساعة واحدة ٥١٠ تاكا
+
+لا أرسل صورًا أو مكالمات فيديو قبل الدفع، ولا أقدم عينات مجانية. أعمل بثقة تامة. إذا لم تصدقني، فسأحظرك فورًا.
+</div>
+     
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 📡 CYBER SECURITY EXPERT RONI | Professional Reporting Web
+</footer>
+
+<script>
+    function searchReports() {
+        let input = document.getElementById('search').value.toLowerCase();
+        let cards = document.getElementsByClassName('btn-report');
+        
+        for (let i = 0; i < cards.length; i++) {
+            if (!cards[i].innerText.toLowerCase().includes(input)) {
+                cards[i].style.display = "none";
+            } else {
+                cards[i].style.display = "flex";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
